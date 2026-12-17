@@ -131,6 +131,8 @@ npm run build:frontend
 
 ![Frigga Pulse Dashboard](docs/screenshots/frigga-pulse-dashboard.png)
 
+- **Recorded Demo Video**: [frigga-pulse-demo.webm](docs/demo/frigga-pulse-demo.webm) (1280×800 live walkthrough of registering a service, reporting an incident with status sync, and resolving it).
+
 ### Quick Walkthrough
 1. **Fleet Overview**: On startup, the top KPI strip displays total monitored services, fleet health %, mean uptime, and active/critical incident counts alongside the live `API Online · DB connected` status indicator.
 2. **Register & Manage Services**: Click **+ Register Service** to add a microservice (environment, region, owner, health endpoint URL, uptime %), or change status inline (`operational`, `degraded`, `outage`, `maintenance`).
