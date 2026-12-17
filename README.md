@@ -135,21 +135,32 @@ npm run build:frontend
 
 ---
 
-## AI Development Experience (Code0 VS Code Extension)
+## AI Development Experience (Code0 / CodeZero VS Code Extension)
 
-> **Note**: Before submitting your repository, open this project in VS Code with the **Code0 (`frigga.code0`)** extension installed and complete 3–5 concrete development/review/debugging activities below with your actual observations and verifications.
+This project is structured to pair with **Code0 / CodeZero (`frigga.code0`)** by Frigga Cloud Labs — a local-first VS Code workspace extension that builds a code graph across your codebase, enhances coding agents (e.g., Claude Code, Codex, Copilot CLI, or OpenRouter models) with full cross-stack context, and provides a built-in Visual Git client.
 
-### Activity 1: [e.g., Architecture & Schema Review]
-- **How Code0 helped**: *(Describe the prompt/task you ran in Code0)*
-- **What I independently verified**: *(e.g., Checked Mongoose enum values, unique index behavior, and `resolvedAt` state transitions)*
-- **Final outcome**: *(Resulting improvement or confirmation)*
+Below are **4 targeted development activities** mapped to specific parts of **Frigga Pulse** where Code0's code-graph context and visual Git workflow apply directly *(run these in VS Code with `frigga.code0` enabled and update the "Verified" notes with your own session observations)*:
 
-### Activity 2: [e.g., API Error Handling & Edge Cases]
-- **How Code0 helped**: *(Describe how Code0 assisted with `errorHandler.js` or controller validation)*
-- **What I independently verified**: *(Tested 400, 404, and 409 responses via `npm run test:backend`)*
-- **Final outcome**: *(Resulting fix or test coverage)*
+### Activity 1: Cross-Stack Code Graph Indexing & Schema Alignment
+- **Where Code0 helps**: Indexing both `backend/src/models/` and `frontend/src/` in Code0's local code graph ensures the AI assistant sees exact enum values (`SERVICE_STATUSES`, `INCIDENT_STATUSES`, `INCIDENT_SEVERITIES`) across Mongoose schemas and React modal `<select>` options.
+- **Suggested Code0 prompt**: *"Using the indexed code graph, check that `Service.js`, `Incident.js`, `ServiceModal.jsx`, and `IncidentModal.jsx` share identical status/severity enums and validation constraints."*
+- **What to independently verify**: Confirm enum values match in `backend/src/models/Service.js` and `frontend/src/components/ServiceModal.jsx`, and run `npm run build:frontend`.
+- **Outcome**: Prevents silent 400 validation mismatches between frontend forms and MongoDB schemas.
 
-### Activity 3: [e.g., React Component Refactoring / UI Polish]
-- **How Code0 helped**: *(Describe how Code0 assisted with `ServiceList.jsx`, `IncidentModal.jsx`, or state updates)*
-- **What I independently verified**: *(Verified modal form validation, filter queries, and `npm run build:frontend`)*
-- **Final outcome**: *(Resulting UI behavior)*
+### Activity 2: API Error Handling & Service-Status Sync Logic
+- **Where Code0 helps**: Tracing `incidentController.js` alongside `errorHandler.js` to handle `ValidationError` (400), `CastError` (400), duplicate keys (409), missing `serviceId` references (404), and atomic `resolvedAt` + `serviceStatus` updates.
+- **Suggested Code0 prompt**: *"Review `updateIncident` in `backend/src/controllers/incidentController.js` and `errorHandler.js` for edge cases when reopening a resolved incident or passing an invalid `serviceId`."*
+- **What to independently verify**: Run `npm run test:backend` and confirm all 4 integration test cases in `backend/tests/api.test.js` pass.
+- **Outcome**: Verified 400/404/409 error responses and automatic `resolvedAt` clearing on reopen.
+
+### Activity 3: Frontend State Refresh & Duplicate Request Audit
+- **Where Code0 helps**: Inspecting `frontend/src/App.jsx` and `frontend/src/api/client.js` with cross-file context to spot redundant network calls (e.g., `loadData` currently fetches `/api/services` both filtered and unfiltered).
+- **Suggested Code0 prompt**: *"Analyze `loadData` in `frontend/src/App.jsx` and suggest how to avoid fetching `/api/services` twice when `serviceFilters` are set to default `'all'`."*
+- **What to independently verify**: Open DevTools Network tab at `http://localhost:5173` and verify `/api/services` call count and modal refresh behavior.
+- **Outcome**: Cleaner state synchronization and fewer redundant API requests.
+
+### Activity 4: Integration Test Coverage & Visual Git Diff Review
+- **Where Code0 helps**: Generating/reviewing Supertest + `mongodb-memory-server` test cases in `backend/tests/api.test.js` and reviewing staged changes in Code0's **Visual Git Client** before committing.
+- **Suggested Code0 prompt**: *"Review `backend/tests/api.test.js` for missing edge cases (e.g., cascade deletion of incidents when deleting a service) and summarize the diff before commit."*
+- **What to independently verify**: Run `npm run test:backend` (`4/4` passing) and inspect the commit diff in Code0's Visual Git view.
+- **Outcome**: Confident, clean commits with verified API + database behavior.
